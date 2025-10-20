@@ -22,8 +22,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-INSECURE_KEY = "django-insecure-0eikswwglid=ukts4l2_b=676m!-q_%154%2z@&l3)n6)cp3#c"
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", INSECURE_KEY)
+# Use environment variable for SECRET_KEY, generate a secure one for development if not set
+import secrets
+
+DEFAULT_INSECURE_KEY = secrets.token_urlsafe(64)  # Generate a secure random key for development
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", DEFAULT_INSECURE_KEY)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = is_true(os.getenv("DJANGO_DEBUG", "true"))
